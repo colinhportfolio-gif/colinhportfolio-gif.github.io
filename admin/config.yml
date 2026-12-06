@@ -1,0 +1,83 @@
+# Admin panel settings (Sveltia CMS).
+# CHANGE THE NEXT LINE to your GitHub username and repository name.
+backend:
+  name: github
+  repo: YOUR-GITHUB-USERNAME/YOUR-GITHUB-USERNAME.github.io
+  branch: main
+
+# Where uploaded files go in the repository, and the web address they're served from.
+media_folder: assets/uploads
+public_folder: /assets/uploads
+
+
+collections:
+  - name: artworks
+    label: Artwork
+    label_singular: Piece
+    folder: _artworks
+    create: true
+    slug: "{{slug}}"
+    summary: "{{title}} ({{category}})"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: Paintings, field: category, pattern: paintings }
+      - { label: Drawings, field: category, pattern: drawings }
+      - { label: Urban Photography, field: category, pattern: photography }
+      - { label: Architectural Designs, field: category, pattern: architecture }
+      - { label: 3D Models, field: category, pattern: 3d-models }
+    fields:
+      - { label: Title, name: title, widget: string }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - { label: Paintings, value: paintings }
+          - { label: Drawings, value: drawings }
+          - { label: Urban Photography, value: photography }
+          - { label: Architectural Designs, value: architecture }
+          - { label: 3D Models, value: 3d-models }
+      - label: Main Image
+        name: image
+        widget: image
+        required: false
+        hint: "The picture shown on the site. For 3D models and PDFs this is the preview/cover image."
+      - label: 3D Model (.glb)
+        name: model
+        widget: file
+        required: false
+        hint: "Only for 3D models. Export as a single .glb file (best under 25 MB)."
+      - label: PDF
+        name: pdf
+        widget: file
+        required: false
+        hint: "Optional, e.g. a set of architectural drawings."
+      - label: Extra Images
+        name: gallery
+        widget: list
+        required: false
+        field: { label: Image, name: image, widget: image }
+        hint: "Optional: more photos or details, shown below the main one."
+      - { label: Medium / Tools, name: medium, widget: string, required: false, hint: "e.g. Oil on canvas, Graphite, Revit, Blender" }
+      - { label: Year, name: year, widget: number, value_type: int, required: false }
+      - { label: Date Added, name: date, widget: datetime, hint: "Newest pieces show first." }
+      - { label: Description, name: body, widget: markdown, required: false }
+
+  - name: settings
+    label: Settings
+    files:
+      - name: profile
+        label: Profile & Contact
+        file: _data/profile.yml
+        fields:
+          - { label: Site Title, name: site_title, widget: string, hint: "Shown in the header and browser tabs." }
+          - { label: Your Name, name: name, widget: string, hint: "Shown on the About page." }
+          - { label: Tagline, name: tagline, widget: string, required: false }
+          - { label: Bio, name: bio, widget: markdown, required: false }
+          - { label: Photo, name: photo, widget: image, required: false }
+          - { label: Contact Email, name: email, widget: string, required: false, hint: "Shown on the Contact page as a mailto link." }
+          - { label: Link (Instagram, etc.), name: link, widget: string, required: false }
+          - label: Formspree Form ID
+            name: formspree_id
+            widget: string
+            required: false
+            hint: "From formspree.io, e.g. xyzabcd (the end of https://formspree.io/f/xyzabcd). Leave empty to show only the email link."

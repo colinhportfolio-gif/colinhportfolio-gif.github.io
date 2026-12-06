@@ -1,0 +1,12 @@
+# The menu. "slug" must match the category stored on each artwork
+# and the file name in the work/ folder.
+- slug: paintings
+  label: Paintings
+- slug: drawings
+  label: Drawings
+- slug: photography
+  label: Urban Photography
+- slug: architecture
+  label: Architectural Designs
+- slug: 3d-models
+  label: 3D Models

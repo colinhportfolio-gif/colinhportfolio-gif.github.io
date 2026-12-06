@@ -1,0 +1,13 @@
+{% comment %} Thumbnail for one artwork. Pass art=... {% endcomment %}
+{% assign art = include.art %}
+{% if art.image and art.image != "" %}
+    <img src="{{ art.image | relative_url }}" alt="{{ art.title | escape }}" loading="lazy">
+{% elsif art.model and art.model != "" %}
+    <model-viewer src="{{ art.model | relative_url }}" alt="{{ art.title | escape }}"
+                  auto-rotate rotation-per-second="20deg" interaction-prompt="none" loading="lazy"></model-viewer>
+{% elsif art.pdf and art.pdf != "" %}
+    <div class="placeholder">PDF</div>
+{% else %}
+    <div class="placeholder">&nbsp;</div>
+{% endif %}
+{% if art.model and art.model != "" %}<span class="badge">3D</span>{% endif %}

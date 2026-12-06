@@ -1,0 +1,28 @@
+# ------------------------------------------------------------------
+# Site settings. Most things (your name, bio, contact) are edited in
+# the admin at /admin, not here. You only need to touch this file once.
+# ------------------------------------------------------------------
+
+# If your repository is called  <your-username>.github.io  leave baseurl empty.
+# If it has another name, e.g. "portfolio", set baseurl: "/portfolio"
+baseurl: ""
+url: ""
+
+collections:
+  artworks:
+    output: true
+    permalink: /artwork/:name/
+
+defaults:
+  - scope:
+      path: ""
+      type: artworks
+    values:
+      layout: artwork
+
+markdown: kramdown
+exclude:
+  - README.md
+  - SETUP.md
+  - Gemfile
+  - Gemfile.lock

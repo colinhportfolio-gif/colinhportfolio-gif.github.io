@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ page.title }} | {{ site.data.profile.site_title }}</title>
+    <meta name="description" content="{{ site.data.profile.tagline }}">
+    <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}">
+    <!-- Google's <model-viewer> shows .glb / .gltf 3D models in the browser -->
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/4.4.0/model-viewer.min.js"></script>
+</head>
+<body>
+<header class="site-header">
+    <a class="brand" href="{{ '/' | relative_url }}">{{ site.data.profile.site_title }}</a>
+    <nav class="main-nav">
+        {% for c in site.data.categories %}
+        <a href="{{ '/work/' | append: c.slug | append: '/' | relative_url }}"{% if page.category == c.slug %} class="current"{% endif %}>{{ c.label }}</a>
+        {% endfor %}
+        <a href="{{ '/about/' | relative_url }}"{% if page.url == '/about/' %} class="current"{% endif %}>About</a>
+        <a href="{{ '/contact/' | relative_url }}"{% if page.url == '/contact/' %} class="current"{% endif %}>Contact</a>
+    </nav>
+</header>
+
+<main class="{{ page.main_class }}">
+{{ content }}
+</main>
+
+<footer class="site-footer">
+    <span>&copy; {{ site.time | date: '%Y' }} {{ site.data.profile.name }}</span>
+    <a href="{{ '/admin/' | relative_url }}" rel="nofollow">Admin</a>
+</footer>
+</body>
+</html>

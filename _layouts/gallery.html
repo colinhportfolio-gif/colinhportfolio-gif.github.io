@@ -1,0 +1,35 @@
+---
+layout: default
+---
+{% assign all = site.artworks | sort: 'date' | reverse %}
+{% if page.category %}
+    {% assign list = all | where: 'category', page.category %}
+    <h1 class="page-title">{{ page.title }}</h1>
+{% else %}
+    {% assign list = all %}
+    {% if site.data.profile.tagline != "" %}<p class="intro">{{ site.data.profile.tagline }}</p>{% endif %}
+{% endif %}
+
+<nav class="filters">
+    <a href="{{ '/' | relative_url }}"{% unless page.category %} class="active"{% endunless %}>All</a>
+    {% for c in site.data.categories %}
+    <a href="{{ '/work/' | append: c.slug | append: '/' | relative_url }}"{% if page.category == c.slug %} class="active"{% endif %}>{{ c.label }}</a>
+    {% endfor %}
+</nav>
+
+{% if list.size == 0 %}
+    <p class="empty">Nothing here yet.</p>
+{% endif %}
+
+<section class="grid">
+    {% for art in list %}
+    {% assign cat = site.data.categories | where: 'slug', art.category | first %}
+    <a class="card" href="{{ art.url | relative_url }}">
+        <div class="thumb">{% include preview.html art=art %}</div>
+        <div class="caption">
+            <strong>{{ art.title }}</strong>
+            <span>{{ cat.label }}{% if art.year %} · {{ art.year }}{% endif %}</span>
+        </div>
+    </a>
+    {% endfor %}
+</section>

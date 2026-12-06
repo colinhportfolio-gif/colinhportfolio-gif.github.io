@@ -1,0 +1,36 @@
+---
+layout: default
+title: Contact
+permalink: /contact/
+main_class: narrow
+---
+{% assign p = site.data.profile %}
+<h1>Contact</h1>
+<p>Questions, commissions or collaborations? Send me a message.</p>
+
+{% if p.formspree_id and p.formspree_id != "" %}
+<form id="contact-form" class="form" action="https://formspree.io/f/{{ p.formspree_id }}" method="POST">
+    <label>Name
+        <input type="text" name="name" required>
+    </label>
+    <label>Email
+        <input type="email" name="email" required>
+    </label>
+    <label>Message
+        <textarea name="message" rows="6" required></textarea>
+    </label>
+    <!-- Hidden field that bots fill in and people don't: Formspree drops those messages -->
+    <input type="text" name="_gotcha" style="display:none" tabindex="-1" autocomplete="off">
+    <button type="submit" class="button">Send Message</button>
+    <p id="form-status" class="flash" hidden></p>
+</form>
+<script src="{{ '/assets/js/contact.js' | relative_url }}"></script>
+{% endif %}
+
+{% if p.email and p.email != "" %}
+<p class="alt-contact">{% if p.formspree_id and p.formspree_id != "" %}Or email me directly at{% else %}Email me at{% endif %}
+    <a href="mailto:{{ p.email }}">{{ p.email }}</a></p>
+{% endif %}
+{% if p.link and p.link != "" %}
+<p class="alt-contact">Find me online: <a href="{{ p.link }}" target="_blank" rel="noopener">{{ p.link }}</a></p>
+{% endif %}

@@ -1,0 +1,30 @@
+---
+layout: default
+main_class: detail
+---
+{% assign art = page %}
+{% assign cat = site.data.categories | where: 'slug', art.category | first %}
+<a class="back" href="{{ '/work/' | append: art.category | append: '/' | relative_url }}">&larr; {{ cat.label }}</a>
+
+<div class="viewer">
+    {% if art.model and art.model != "" %}
+        <model-viewer src="{{ art.model | relative_url }}"
+                      {% if art.image and art.image != "" %}poster="{{ art.image | relative_url }}"{% endif %}
+                      alt="{{ art.title | escape }}" camera-controls auto-rotate shadow-intensity="1" ar></model-viewer>
+    {% elsif art.pdf and art.pdf != "" %}
+        <iframe src="{{ art.pdf | relative_url }}" title="{{ art.title | escape }}"></iframe>
+    {% elsif art.image and art.image != "" %}
+        <img src="{{ art.image | relative_url }}" alt="{{ art.title | escape }}">
+    {% endif %}
+    {% for extra in art.gallery %}
+        <img src="{{ extra | relative_url }}" alt="{{ art.title | escape }}" loading="lazy">
+    {% endfor %}
+</div>
+
+<div class="info">
+    <h1>{{ art.title }}</h1>
+    <p class="meta">{{ cat.label }}{% if art.medium and art.medium != "" %} · {{ art.medium }}{% endif %}{% if art.year %} · {{ art.year }}{% endif %}</p>
+    <div class="description">{{ content }}</div>
+    {% if art.model and art.model != "" %}<p class="hint">Drag to rotate, scroll to zoom.</p>{% endif %}
+    {% if art.pdf and art.pdf != "" %}<p><a href="{{ art.pdf | relative_url }}" target="_blank" rel="noopener">Open the PDF in a New Tab</a></p>{% endif %}
+</div>

@@ -1,0 +1,14 @@
+---
+layout: default
+title: About
+permalink: /about/
+main_class: about
+---
+{% assign p = site.data.profile %}
+{% if p.photo and p.photo != "" %}<img class="portrait" src="{{ p.photo | relative_url }}" alt="{{ p.name | escape }}">{% endif %}
+<div>
+    <h1>{{ p.name }}</h1>
+    {% if p.tagline != "" %}<p class="meta">{{ p.tagline }}</p>{% endif %}
+    <div class="description">{{ p.bio | markdownify }}</div>
+    <p><a class="button" href="{{ '/contact/' | relative_url }}">Get in Touch</a></p>
+</div>

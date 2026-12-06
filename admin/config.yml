@@ -2,7 +2,7 @@
 # CHANGE THE NEXT LINE to your GitHub username and repository name.
 backend:
   name: github
-  repo: YOUR-GITHUB-USERNAME/YOUR-GITHUB-USERNAME.github.io
+  repo: colinhportfolio-gif/colinhportfolio-gif.github.io
   branch: main
 
 # Where uploaded files go in the repository, and the web address they're served from.
